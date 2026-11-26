@@ -1,0 +1,138 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --bg-page: #F6F9FD;
+    --bg-surface: rgba(255, 255, 255, 0.85);
+    --border-light: rgba(37, 99, 235, 0.12);
+    --accent-blue: #2563EB;
+    --accent-royal: #1D4ED8;
+    --accent-cyan: #0284C7;
+    --accent-violet: #7C3AED;
+    --accent-coral: #FF3B14;
+    --text-primary: #0F172A;
+    --text-secondary: #475569;
+    --text-muted: #94A3B8;
+  }
+}
+
+/* Configuration Lenis Smooth Scroll */
+html.lenis, html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+.lenis.lenis-scrolling iframe {
+  pointer-events: none;
+}
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  overflow-x: hidden;
+  perspective: 1400px;
+}
+
+/* Polices de titrage monumentales */
+.font-display {
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+}
+
+.font-mono-code {
+  font-family: 'JetBrains Mono', monospace;
+}
+
+/* Carte Verre Blanc Givré Lumineux (Style TaskLens) */
+.glass-light-card {
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  box-shadow: 
+    0 20px 45px -15px rgba(37, 99, 235, 0.08),
+    0 4px 12px -2px rgba(15, 23, 42, 0.03),
+    inset 0 1px 1px 0 rgba(255, 255, 255, 1);
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.glass-light-card:hover {
+  border-color: rgba(37, 99, 235, 0.3);
+  box-shadow: 
+    0 30px 60px -15px rgba(37, 99, 235, 0.16),
+    0 8px 20px -3px rgba(15, 23, 42, 0.05),
+    inset 0 1px 1px 0 rgba(255, 255, 255, 1);
+}
+
+/* Carte Bleue Électrique Immersive (Accent fort) */
+.glass-blue-accent {
+  background: linear-gradient(135deg, rgba(37, 99, 235, 0.95) 0%, rgba(29, 78, 216, 0.98) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  box-shadow: 0 25px 50px -12px rgba(37, 99, 235, 0.35);
+  color: #FFFFFF;
+}
+
+/* Curseur Carré Personnalisé */
+.custom-cursor {
+  pointer-events: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 9999;
+  width: 20px;
+  height: 20px;
+  border-radius: 5px;
+  border: 2px solid #2563EB;
+  background-color: rgba(37, 99, 235, 0.12);
+  transform: translate(-50%, -50%);
+  transition: width 0.25s ease, height 0.25s ease, border-color 0.25s ease, background-color 0.25s ease, border-radius 0.25s ease;
+  will-change: transform;
+}
+
+.custom-cursor.cursor-hover {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  background-color: rgba(37, 99, 235, 0.18);
+  border-color: #1D4ED8;
+}
+
+.custom-cursor.cursor-project {
+  width: 80px;
+  height: 36px;
+  border-radius: 8px;
+  background-color: rgba(37, 99, 235, 0.9);
+  border-color: #FFFFFF;
+}
+
+/* Désactivation du curseur sur appareils tactiles */
+@media (pointer: coarse) {
+  .custom-cursor {
+    display: none !important;
+  }
+}
+
+/* Perspective 3D pour les conteneurs */
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+/* Nuances douces d'arrière-plan */
+.bg-gradient-aurora {
+  background: 
+    radial-gradient(circle at 15% 15%, rgba(219, 234, 254, 0.65) 0%, transparent 45%),
+    radial-gradient(circle at 85% 30%, rgba(237, 233, 254, 0.55) 0%, transparent 45%),
+    radial-gradient(circle at 50% 80%, rgba(224, 242, 254, 0.6) 0%, transparent 50%),
+    #F6F9FD;
+}
